@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile — TicketFlow</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <main id="page-main" class="page-content">
+      <div class="page-header">
+        <div>
+          <h2 class="page-heading">Account Profile</h2>
+          <p class="page-subheading">Manage your display name, account security, and session settings.</p>
+        </div>
+        <div class="page-actions">
+          <button type="button" id="profile-logout-btn" class="btn btn-secondary btn-sm">
+            <i data-lucide="log-out" width="14" height="14"></i>
+            <span>Sign Out</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Profile Overview Card -->
+      <section class="card">
+        <div class="card-body" style="display:flex; align-items:center; gap:18px; flex-wrap:wrap;">
+          <div class="avatar avatar-lg" id="profile-avatar">--</div>
+          <div style="flex:1; min-width:200px;">
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <h3 id="profile-display-name" style="font-size:1.25rem;">Loading...</h3>
+              <span class="badge badge-status-open" id="profile-role-badge" style="text-transform:capitalize;">—</span>
+            </div>
+            <p class="text-small text-muted" id="profile-email-display" style="margin-top:4px;">—</p>
+            <p class="text-small text-muted" id="profile-created-display" style="margin-top:2px;">Member since —</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="profile-grid">
+        <!-- Edit Display Name -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Personal Information</h3>
+              <p class="card-subtitle">Update how your name appears across TicketFlow</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <form id="profile-name-form" style="display:flex; flex-direction:column; gap:14px;" novalidate>
+              <div class="form-group">
+                <label for="input-display-name" class="form-label">Full Name</label>
+                <input type="text" id="input-display-name" class="form-control" maxlength="80" required />
+                <span class="form-error" id="err-display-name"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="input-email-readonly" class="form-label">Email Address</label>
+                <input type="email" id="input-email-readonly" class="form-control" disabled />
+              </div>
+
+              <div class="form-group">
+                <label for="input-role-readonly" class="form-label">Account Role</label>
+                <input type="text" id="input-role-readonly" class="form-control" disabled />
+                <span class="form-hint">Account roles are managed by system administrators.</span>
+              </div>
+
+              <div style="display:flex; justify-content:flex-end;">
+                <button type="submit" id="save-name-btn" class="btn btn-primary">Save Name</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- Change Password -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Change Password</h3>
+              <p class="card-subtitle">Reauthenticate with your current password to set a new one</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <form id="profile-password-form" style="display:flex; flex-direction:column; gap:14px;" novalidate>
+              <div class="form-group">
+                <label for="current-password" class="form-label">Current Password</label>
+                <input type="password" id="current-password" class="form-control" autocomplete="current-password" required />
+                <span class="form-error" id="err-current-password"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="new-password" class="form-label">New Password</label>
+                <input type="password" id="new-password" class="form-control" autocomplete="new-password" minlength="6" required />
+                <span class="form-error" id="err-new-password"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="confirm-password" class="form-label">Confirm New Password</label>
+                <input type="password" id="confirm-password" class="form-control" autocomplete="new-password" minlength="6" required />
+                <span class="form-error" id="err-confirm-password"></span>
+              </div>
+
+              <span class="form-error" id="err-password-general"></span>
+
+              <div style="display:flex; justify-content:flex-end;">
+                <button type="submit" id="update-password-btn" class="btn btn-primary">Update Password</button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="/js/profile.js"></script>
+</body>
+</html>

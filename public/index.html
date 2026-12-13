@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In or Register — TicketFlow</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+  <div class="auth-page">
+    <!-- Left Enterprise Branding Showcase -->
+    <section class="auth-brand-panel" aria-label="TicketFlow Platform Overview">
+      <div class="auth-logo-row">
+        <img src="/assets/logo.svg" alt="TicketFlow Logo" />
+        <div>
+          <div class="auth-brand-name">TicketFlow</div>
+          <div class="auth-brand-tag">Customer Support Management System</div>
+        </div>
+      </div>
+
+      <div class="auth-brand-hero">
+        <div class="auth-eyebrow">
+          <span class="auth-eyebrow-dot" aria-hidden="true"></span>
+          <span>Enterprise Support Portal</span>
+        </div>
+
+        <h1>Resolve customer issues with clarity and speed.</h1>
+        <p>
+          A unified support workspace for agents and customers. Track every ticket from intake to resolution with full audit history, real-time analytics, and strict role-based security.
+        </p>
+
+        <!-- Clean SaaS Ticket Preview Showcase Card -->
+        <div class="auth-showcase-card" aria-hidden="true">
+          <div class="auth-showcase-top">
+            <span class="auth-showcase-id">TKT-0418</span>
+            <span class="auth-showcase-pill">In Progress • High Priority</span>
+          </div>
+          <div class="auth-showcase-title">SSO SAML login returning 403 error for new hires</div>
+          <div class="auth-showcase-steps">
+            <div class="auth-showcase-step">
+              <i data-lucide="check-circle-2" width="14" height="14" style="color:#34D399; flex-shrink:0;"></i>
+              <span>Open</span>
+            </div>
+            <div class="auth-showcase-step is-active">
+              <i data-lucide="loader" width="14" height="14" style="color:#93C5FD; flex-shrink:0;"></i>
+              <span>In Progress</span>
+            </div>
+            <div class="auth-showcase-step">
+              <i data-lucide="circle" width="14" height="14" style="opacity:0.5; flex-shrink:0;"></i>
+              <span>Resolved</span>
+            </div>
+          </div>
+          <div class="auth-showcase-footer">
+            <span>Assigned: Meera Krishnan</span>
+            <span>Atomic History Verified</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-brand-footer">
+        <span class="auth-trust-item">
+          <i data-lucide="shield-check" width="15" height="15" style="color:#60A5FA;"></i>
+          <span>Role-Based Access Control</span>
+        </span>
+        <span class="auth-trust-item">
+          <i data-lucide="history" width="15" height="15" style="color:#60A5FA;"></i>
+          <span>Status Audit Trail</span>
+        </span>
+        <span class="auth-trust-item">
+          <i data-lucide="bar-chart-3" width="15" height="15" style="color:#60A5FA;"></i>
+          <span>Live Support Analytics</span>
+        </span>
+      </div>
+    </section>
+
+    <!-- Right Sign-In & Registration Card -->
+    <main class="auth-form-panel">
+      <div class="auth-card page-animate">
+        <div class="auth-mobile-brand">
+          <img src="/assets/logo.svg" alt="TicketFlow Logo" style="width:34px; height:34px;" />
+          <div>
+            <div style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; color: var(--navy); font-size:1.0625rem;">TicketFlow</div>
+            <div style="font-size: 0.75rem; color: var(--text-secondary);">Customer Support Management</div>
+          </div>
+        </div>
+
+        <!-- Mode Switcher -->
+        <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+          <button type="button" id="tab-signin" class="auth-tab-btn active" role="tab" aria-selected="true">
+            Sign In
+          </button>
+          <button type="button" id="tab-register" class="auth-tab-btn" role="tab" aria-selected="false">
+            Create Account
+          </button>
+        </div>
+
+        <div class="auth-card-header">
+          <h2 id="auth-heading">Welcome back</h2>
+          <p id="auth-subheading">Sign in with your TicketFlow email and password to continue.</p>
+        </div>
+
+        <div id="auth-alert" class="alert hidden" role="alert" style="margin-bottom: 16px;"></div>
+
+        <!-- Sign In Form -->
+        <form id="login-form" class="auth-form" novalidate>
+          <div class="form-group">
+            <label for="login-email" class="form-label">Email Address</label>
+            <div class="input-with-icon">
+              <span class="input-icon-left"><i data-lucide="mail" width="16" height="16"></i></span>
+              <input
+                type="email"
+                id="login-email"
+                name="email"
+                class="form-control"
+                placeholder="name@company.com"
+                autocomplete="email"
+                required
+              />
+            </div>
+            <span class="form-error" id="email-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="login-password" class="form-label">Password</label>
+            <div class="input-with-icon">
+              <span class="input-icon-left"><i data-lucide="lock" width="16" height="16"></i></span>
+              <input
+                type="password"
+                id="login-password"
+                name="password"
+                class="form-control"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                style="padding-right: 40px;"
+                required
+              />
+              <button
+                type="button"
+                id="toggle-password-btn"
+                class="input-action-right"
+                aria-label="Show password"
+              >
+                <i data-lucide="eye" width="16" height="16"></i>
+              </button>
+            </div>
+            <span class="form-error" id="password-error"></span>
+          </div>
+
+          <div class="auth-form-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="remember-me" checked />
+              <span>Remember me</span>
+            </label>
+            <button type="button" id="forgot-password-btn" class="link-btn">Forgot password?</button>
+          </div>
+
+          <button type="submit" id="login-submit-btn" class="btn btn-primary btn-lg btn-block" style="margin-top: 4px;">
+            <span>Sign In</span>
+          </button>
+        </form>
+
+        <!-- Customer Registration Form -->
+        <form id="register-form" class="auth-form hidden" novalidate>
+          <div class="auth-role-notice">
+            <i data-lucide="info" width="15" height="15" style="color:var(--blue); flex-shrink:0; margin-top:1px;"></i>
+            <span>Creates a <strong>Customer Portal</strong> account to track your support tickets. Agent accounts are provisioned by administrators.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-name" class="form-label">Full Name</label>
+            <div class="input-with-icon">
+              <span class="input-icon-left"><i data-lucide="user" width="16" height="16"></i></span>
+              <input
+                type="text"
+                id="reg-name"
+                class="form-control"
+                placeholder="Your full name"
+                autocomplete="name"
+                maxlength="80"
+                required
+              />
+            </div>
+            <span class="form-error" id="reg-name-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-email" class="form-label">Email Address</label>
+            <div class="input-with-icon">
+              <span class="input-icon-left"><i data-lucide="mail" width="16" height="16"></i></span>
+              <input
+                type="email"
+                id="reg-email"
+                class="form-control"
+                placeholder="you@company.com"
+                autocomplete="email"
+                required
+              />
+            </div>
+            <span class="form-error" id="reg-email-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-password" class="form-label">Password</label>
+            <div class="input-with-icon">
+              <span class="input-icon-left"><i data-lucide="lock" width="16" height="16"></i></span>
+              <input
+                type="password"
+                id="reg-password"
+                class="form-control"
+                placeholder="Minimum 6 characters"
+                autocomplete="new-password"
+                style="padding-right: 40px;"
+                minlength="6"
+                required
+              />
+              <button
+                type="button"
+                id="toggle-reg-password-btn"
+                class="input-action-right"
+                aria-label="Show password"
+              >
+                <i data-lucide="eye" width="16" height="16"></i>
+              </button>
+            </div>
+            <div class="password-strength hidden" id="reg-strength-wrap">
+              <div class="password-strength-track">
+                <div class="password-strength-fill" id="reg-strength-fill"></div>
+              </div>
+              <span class="password-strength-label" id="reg-strength-label"></span>
+            </div>
+            <span class="form-error" id="reg-password-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-confirm-password" class="form-label">Confirm Password</label>
+            <div class="input-with-icon">
+              <span class="input-icon-left"><i data-lucide="shield-check" width="16" height="16"></i></span>
+              <input
+                type="password"
+                id="reg-confirm-password"
+                class="form-control"
+                placeholder="Re-enter your password"
+                autocomplete="new-password"
+                required
+              />
+            </div>
+            <span class="form-error" id="reg-confirm-error"></span>
+          </div>
+
+          <button type="submit" id="register-submit-btn" class="btn btn-primary btn-lg btn-block" style="margin-top: 4px;">
+            <span>Create Customer Account</span>
+          </button>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="/js/login.js"></script>
+</body>
+</html>

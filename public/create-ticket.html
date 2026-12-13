@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Ticket — TicketFlow</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <main id="page-main" class="page-content">
+      <div class="page-header">
+        <div>
+          <a href="/tickets.html" class="btn btn-ghost btn-sm" id="back-btn" style="padding-left:0; margin-bottom:6px;">
+            <i data-lucide="arrow-left" width="15" height="15"></i>
+            <span>Back to Tickets</span>
+          </a>
+          <h2 class="page-heading">Create Support Ticket</h2>
+          <p class="page-subheading">Log a new customer support request and assign it to your team.</p>
+        </div>
+      </div>
+
+      <form id="create-ticket-form" class="two-col-form-grid" novalidate>
+        <!-- Left Column: Section 1 - Ticket Information -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Ticket Information</h3>
+              <p class="card-subtitle">Provide clear details about the customer's issue</p>
+            </div>
+          </div>
+          <div class="card-body" style="display:flex; flex-direction:column; gap:16px;">
+            <div class="form-group">
+              <label for="ticket-title" class="form-label">
+                <span>Ticket Title <span class="required">*</span></span>
+              </label>
+              <input
+                type="text"
+                id="ticket-title"
+                class="form-control"
+                placeholder="e.g., Unable to download monthly VAT invoice"
+                maxlength="150"
+                required
+              />
+              <span class="form-error" id="err-title"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="ticket-description" class="form-label">
+                <span>Ticket Description <span class="required">*</span></span>
+              </label>
+              <textarea
+                id="ticket-description"
+                class="form-textarea"
+                rows="6"
+                placeholder="Describe the issue, steps to reproduce, error messages, and customer impact..."
+                maxlength="5000"
+                required
+              ></textarea>
+              <span class="form-error" id="err-description"></span>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="ticket-category" class="form-label">
+                  <span>Category <span class="required">*</span></span>
+                </label>
+                <select id="ticket-category" class="form-select" required>
+                  <option value="">Select category</option>
+                  <option value="Billing">Billing</option>
+                  <option value="Technical">Technical</option>
+                  <option value="Account">Account</option>
+                  <option value="General">General</option>
+                </select>
+                <span class="form-error" id="err-category"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="ticket-priority" class="form-label">
+                  <span>Priority <span class="required">*</span></span>
+                </label>
+                <select id="ticket-priority" class="form-select" required>
+                  <option value="">Select priority</option>
+                  <option value="Low">Low</option>
+                  <option value="Medium" selected>Medium</option>
+                  <option value="High">High</option>
+                  <option value="Urgent">Urgent</option>
+                </select>
+                <span class="form-error" id="err-priority"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="ticket-agent" class="form-label">Assigned Agent</label>
+                <select id="ticket-agent" class="form-select">
+                  <option value="">Unassigned</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="ticket-status" class="form-label">Status</label>
+                <select id="ticket-status" class="form-select">
+                  <option value="Open" selected>Open</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Awaiting Customer">Awaiting Customer</option>
+                  <option value="Resolved">Resolved</option>
+                  <option value="Closed">Closed</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Section 2 & 3 -->
+        <div style="display:flex; flex-direction:column; gap:20px;">
+          <!-- Section 2: Customer Information -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Customer Information</h3>
+                <p class="card-subtitle">Link this ticket to a registered customer</p>
+              </div>
+              <button type="button" id="open-new-customer-btn" class="btn btn-secondary btn-sm">
+                <i data-lucide="user-plus" width="14" height="14"></i>
+                <span>Add New</span>
+              </button>
+            </div>
+            <div class="card-body" style="display:flex; flex-direction:column; gap:14px;">
+              <div class="form-group">
+                <label for="customer-search-input" class="form-label">
+                  <span>Select Customer <span class="required">*</span></span>
+                </label>
+                <div class="combobox" id="customer-combobox">
+                  <div class="input-with-icon">
+                    <span class="input-icon-left"><i data-lucide="search" width="15" height="15"></i></span>
+                    <input
+                      type="text"
+                      id="customer-search-input"
+                      class="form-control"
+                      placeholder="Search existing customer by name or email..."
+                      autocomplete="off"
+                    />
+                  </div>
+                  <div id="customer-dropdown-list" class="combobox-list hidden" role="listbox"></div>
+                </div>
+                <input type="hidden" id="selected-customer-id" />
+                <span class="form-error" id="err-customer"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="customer-name-display" class="form-label">Customer Name</label>
+                <input type="text" id="customer-name-display" class="form-control" placeholder="Auto-populated on selection" disabled />
+              </div>
+
+              <div class="form-group">
+                <label for="customer-email-display" class="form-label">Customer Email</label>
+                <input type="email" id="customer-email-display" class="form-control" placeholder="Auto-populated on selection" disabled />
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 3: Additional Details & Actions -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Additional Details</h3>
+                <p class="card-subtitle">System-generated ticket metadata</p>
+              </div>
+            </div>
+            <div class="card-body" style="display:flex; flex-direction:column; gap:14px;">
+              <div class="ticket-meta-list">
+                <div class="ticket-meta-item">
+                  <span class="ticket-meta-label">Ticket ID</span>
+                  <span class="ticket-meta-value mono text-muted">Auto-generated (e.g. TKT-0001)</span>
+                </div>
+                <div class="ticket-meta-item">
+                  <span class="ticket-meta-label">Created By</span>
+                  <span class="ticket-meta-value" id="meta-created-by">—</span>
+                </div>
+                <div class="ticket-meta-item">
+                  <span class="ticket-meta-label">Created Date</span>
+                  <span class="ticket-meta-value" id="meta-created-date">Generated on submission</span>
+                </div>
+              </div>
+
+              <div id="form-submit-alert" class="alert alert-error hidden"></div>
+
+              <div style="display:flex; gap:10px; justify-content:flex-end; padding-top:6px;">
+                <button type="button" id="cancel-ticket-btn" class="btn btn-secondary">Cancel</button>
+                <button type="submit" id="submit-ticket-btn" class="btn btn-primary">
+                  <i data-lucide="check" width="16" height="16"></i>
+                  <span>Create Ticket</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <script type="module" src="/js/create-ticket.js"></script>
+</body>
+</html>

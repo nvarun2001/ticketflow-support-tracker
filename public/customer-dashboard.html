@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Portal — TicketFlow</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <main id="page-main" class="page-content">
+      <div class="page-header">
+        <div>
+          <h2 class="page-heading" id="customer-greeting">Loading your portal...</h2>
+          <p class="page-subheading">Track progress, view updates, and read responses from our support team.</p>
+        </div>
+        <div class="page-actions">
+          <button type="button" id="refresh-customer-btn" class="btn btn-secondary btn-sm">
+            <i data-lucide="refresh-cw" width="14" height="14"></i>
+            <span>Refresh</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Customer Summary Stats -->
+      <section class="stats-grid stats-grid-5" id="customer-stats-grid" aria-label="Ticket Summary">
+        <div class="stat-card"><div class="skeleton" style="height:56px;"></div></div>
+        <div class="stat-card"><div class="skeleton" style="height:56px;"></div></div>
+        <div class="stat-card"><div class="skeleton" style="height:56px;"></div></div>
+        <div class="stat-card"><div class="skeleton" style="height:56px;"></div></div>
+        <div class="stat-card"><div class="skeleton" style="height:56px;"></div></div>
+      </section>
+
+      <!-- Customer Tickets Table & Filters -->
+      <section class="card" id="tickets-section" aria-label="My Support Tickets">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">My Support Tickets</h3>
+            <p class="card-subtitle">Click any ticket to view its live progress tracker and agent responses</p>
+          </div>
+        </div>
+
+        <div class="table-toolbar">
+          <div class="filters-row filters-row-customer">
+            <div class="input-with-icon">
+              <span class="input-icon-left"><i data-lucide="search" width="15" height="15"></i></span>
+              <input type="search" id="cust-search-input" class="form-control" placeholder="Search by ticket ID or title..." />
+            </div>
+
+            <select id="cust-status-filter" class="form-select" aria-label="Filter by status">
+              <option value="">All Statuses</option>
+              <option value="Open">Open</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Awaiting Customer">Awaiting Customer</option>
+              <option value="Resolved">Resolved</option>
+              <option value="Closed">Closed</option>
+            </select>
+
+            <select id="cust-priority-filter" class="form-select" aria-label="Filter by priority">
+              <option value="">All Priorities</option>
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+              <option value="Urgent">Urgent</option>
+            </select>
+
+            <select id="cust-category-filter" class="form-select" aria-label="Filter by category">
+              <option value="">All Categories</option>
+              <option value="Billing">Billing</option>
+              <option value="Technical">Technical</option>
+              <option value="Account">Account</option>
+              <option value="General">General</option>
+            </select>
+
+            <select id="cust-sort-select" class="form-select" aria-label="Sort tickets">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="priority">Highest priority</option>
+            </select>
+
+            <button type="button" id="cust-clear-filters-btn" class="btn btn-secondary btn-sm">Clear</button>
+          </div>
+        </div>
+
+        <div id="cust-tickets-container"></div>
+        <div id="cust-pagination-bar" class="pagination-bar"></div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="/js/customer-dashboard.js"></script>
+</body>
+</html>

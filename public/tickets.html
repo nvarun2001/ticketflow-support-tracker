@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Tickets — TicketFlow</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <main id="page-main" class="page-content">
+      <div class="page-header">
+        <div>
+          <h2 class="page-heading" id="tickets-page-heading">All Tickets</h2>
+          <p class="page-subheading" id="tickets-page-subheading">Search, filter, assign, and update customer support tickets.</p>
+        </div>
+        <div class="page-actions">
+          <button type="button" id="refresh-tickets-btn" class="btn btn-secondary btn-sm">
+            <i data-lucide="refresh-cw" width="14" height="14"></i>
+            <span>Refresh</span>
+          </button>
+          <a href="/create-ticket.html" class="btn btn-primary btn-sm">
+            <i data-lucide="plus" width="14" height="14"></i>
+            <span>Create Ticket</span>
+          </a>
+        </div>
+      </div>
+
+      <section class="card" aria-label="Ticket Management Table">
+        <div class="table-toolbar">
+          <div class="filters-row">
+            <div class="input-with-icon">
+              <span class="input-icon-left"><i data-lucide="search" width="15" height="15"></i></span>
+              <input
+                type="search"
+                id="tickets-search-input"
+                class="form-control"
+                placeholder="Search ID, title, customer..."
+                aria-label="Search tickets"
+              />
+            </div>
+
+            <select id="filter-status" class="form-select" aria-label="Filter by status">
+              <option value="">All Statuses</option>
+              <option value="Open">Open</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Awaiting Customer">Awaiting Customer</option>
+              <option value="Resolved">Resolved</option>
+              <option value="Closed">Closed</option>
+            </select>
+
+            <select id="filter-priority" class="form-select" aria-label="Filter by priority">
+              <option value="">All Priorities</option>
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+              <option value="Urgent">Urgent</option>
+            </select>
+
+            <select id="filter-category" class="form-select" aria-label="Filter by category">
+              <option value="">All Categories</option>
+              <option value="Billing">Billing</option>
+              <option value="Technical">Technical</option>
+              <option value="Account">Account</option>
+              <option value="General">General</option>
+            </select>
+
+            <select id="filter-agent" class="form-select" aria-label="Filter by assigned agent">
+              <option value="">All Agents</option>
+              <option value="unassigned">Unassigned</option>
+            </select>
+
+            <select id="sort-tickets" class="form-select" aria-label="Sort tickets">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="priority">Priority (High to Low)</option>
+            </select>
+
+            <button type="button" id="clear-filters-btn" class="btn btn-secondary btn-sm">Clear All</button>
+          </div>
+
+          <div id="active-filters-bar" class="active-filters-bar hidden"></div>
+        </div>
+
+        <div id="tickets-table-container"></div>
+        <div id="tickets-pagination-bar" class="pagination-bar"></div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="/js/tickets.js"></script>
+</body>
+</html>

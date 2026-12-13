@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customers — TicketFlow</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <main id="page-main" class="page-content">
+      <div class="page-header">
+        <div>
+          <h2 class="page-heading">Customers</h2>
+          <p class="page-subheading">Manage customer accounts, view support history, and onboard new customers.</p>
+        </div>
+        <div class="page-actions">
+          <button type="button" id="refresh-customers-btn" class="btn btn-secondary btn-sm">
+            <i data-lucide="refresh-cw" width="14" height="14"></i>
+            <span>Refresh</span>
+          </button>
+          <button type="button" id="add-customer-btn" class="btn btn-primary btn-sm">
+            <i data-lucide="user-plus" width="14" height="14"></i>
+            <span>Add Customer</span>
+          </button>
+        </div>
+      </div>
+
+      <section class="card" aria-label="Customers Directory">
+        <div class="table-toolbar">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+            <div class="input-with-icon" style="width:320px; max-width:100%;">
+              <span class="input-icon-left"><i data-lucide="search" width="15" height="15"></i></span>
+              <input type="search" id="customer-search-input" class="form-control" placeholder="Search customers by name or email..." />
+            </div>
+            <span class="text-small text-muted" id="customers-count-label"></span>
+          </div>
+        </div>
+
+        <div id="customers-table-container"></div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="/js/customers.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent Dashboard — TicketFlow</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <main id="page-main" class="page-content">
+      <div class="page-header">
+        <div>
+          <h2 class="page-heading" id="greeting-heading">Loading dashboard...</h2>
+          <p class="page-subheading">Here is an overview of your support tickets.</p>
+        </div>
+        <div class="page-actions">
+          <button type="button" id="refresh-dashboard-btn" class="btn btn-secondary btn-sm">
+            <i data-lucide="refresh-cw" width="14" height="14"></i>
+            <span>Refresh</span>
+          </button>
+          <a href="/create-ticket.html" class="btn btn-primary btn-sm">
+            <i data-lucide="plus" width="14" height="14"></i>
+            <span>New Ticket</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Statistics Cards -->
+      <section class="stats-grid" id="stats-grid" aria-label="Ticket Statistics">
+        <div class="stat-card"><div class="skeleton" style="height:56px;"></div></div>
+        <div class="stat-card"><div class="skeleton" style="height:56px;"></div></div>
+        <div class="stat-card"><div class="skeleton" style="height:56px;"></div></div>
+        <div class="stat-card"><div class="skeleton" style="height:56px;"></div></div>
+        <div class="stat-card"><div class="skeleton" style="height:56px;"></div></div>
+        <div class="stat-card"><div class="skeleton" style="height:56px;"></div></div>
+      </section>
+
+      <!-- Recent Tickets Table (Primary Focus) -->
+      <section class="card" aria-label="Recent Tickets">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Recent Tickets</h3>
+            <p class="card-subtitle">Latest support requests across your team</p>
+          </div>
+          <a href="/tickets.html" class="btn btn-ghost btn-sm">
+            <span>View all</span>
+            <i data-lucide="arrow-right" width="14" height="14"></i>
+          </a>
+        </div>
+        <div id="recent-tickets-container"></div>
+      </section>
+
+      <!-- Charts -->
+      <section class="dashboard-charts-grid" aria-label="Ticket Breakdown Charts">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Tickets by Status</h3>
+              <p class="card-subtitle">Current workload distribution</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="chart-container" id="status-chart-wrap">
+              <canvas id="status-chart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Tickets by Category</h3>
+              <p class="card-subtitle">Support volume across issue areas</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="chart-container" id="category-chart-wrap">
+              <canvas id="category-chart"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- My Assigned Tickets & Recent Activity -->
+      <section class="dashboard-charts-grid">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">My Assigned Tickets</h3>
+              <p class="card-subtitle">Active tickets currently assigned to you</p>
+            </div>
+            <a href="/tickets.html?assigned=me" class="btn btn-ghost btn-sm">View mine</a>
+          </div>
+          <div id="my-assigned-container"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Recent Activity</h3>
+              <p class="card-subtitle">Latest ticket updates and status movements</p>
+            </div>
+          </div>
+          <div id="recent-activity-container"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="/js/agent-dashboard.js"></script>
+</body>
+</html>

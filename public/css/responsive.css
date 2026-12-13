@@ -1,0 +1,279 @@
+/* ==========================================================================
+   TicketFlow Responsive Breakpoints (Desktop, Tablet & Mobile >= 320px)
+   ========================================================================== */
+
+@media (min-width: 1441px) {
+  .page-content {
+    padding: 28px 32px;
+  }
+}
+
+@media (max-width: 1280px) {
+  .stats-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .stats-grid-5 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .filters-row,
+  .filters-row-customer {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1024px) {
+  .auth-page {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-brand-panel {
+    display: none;
+  }
+
+  .auth-mobile-brand {
+    display: flex;
+  }
+
+  .sidebar {
+    transform: translateX(-100%);
+    width: min(280px, 84vw) !important;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .app-shell.mobile-sidebar-open .sidebar {
+    transform: translateX(0);
+  }
+
+  .app-shell.mobile-sidebar-open .sidebar-backdrop {
+    display: block;
+  }
+
+  .main-area,
+  .app-shell.sidebar-collapsed .main-area {
+    margin-left: 0;
+  }
+
+  .two-col-form-grid,
+  .ticket-details-grid,
+  .dashboard-charts-grid,
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .global-search-form {
+    width: 210px;
+  }
+}
+
+@media (max-width: 767px) {
+  .topbar {
+    padding: 0 14px;
+    gap: 10px;
+  }
+
+  .topbar-title {
+    font-size: 1rem;
+  }
+
+  .global-search-form {
+    display: none;
+  }
+
+  .topbar-create-btn {
+    padding: 0 10px;
+    width: 36px;
+    height: 36px;
+  }
+
+  .topbar-create-btn span {
+    display: none;
+  }
+
+  .page-content {
+    padding: 16px 14px 28px;
+    gap: 16px;
+  }
+
+  .page-heading {
+    font-size: 1.25rem;
+  }
+
+  .stats-grid,
+  .stats-grid-5,
+  .stats-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 14px;
+  }
+
+  .stat-value {
+    font-size: 1.375rem;
+  }
+
+  .filters-row,
+  .filters-row-customer {
+    grid-template-columns: 1fr;
+  }
+
+  .form-control,
+  .form-select,
+  .btn:not(.btn-sm):not(.btn-icon) {
+    min-height: 44px;
+  }
+
+  .nav-item {
+    min-height: 44px;
+  }
+
+  /* Switch table view to intentional mobile cards */
+  .desktop-table-wrap {
+    display: none;
+  }
+
+  .mobile-card-list {
+    display: flex;
+  }
+
+  .compact-list-item {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    padding: 12px 14px;
+  }
+
+  .card-header {
+    padding: 14px 16px;
+    flex-wrap: wrap;
+  }
+
+  .card-body {
+    padding: 16px;
+  }
+
+  .pagination-bar {
+    padding: 14px 16px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pagination-controls {
+    justify-content: space-between;
+  }
+
+  .progress-tracker {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding-left: 6px;
+  }
+
+  .progress-step {
+    flex-direction: row;
+    text-align: left;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .progress-step::after {
+    top: 32px;
+    left: 15px;
+    right: auto;
+    width: 2px;
+    height: 18px;
+  }
+
+  .page-actions {
+    width: 100%;
+  }
+
+  .page-actions .btn {
+    flex: 1;
+  }
+
+  .range-pills {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .range-pill {
+    flex: 1;
+    white-space: nowrap;
+  }
+
+  .chart-container {
+    height: 220px;
+  }
+
+  .chart-container-lg {
+    height: 240px;
+  }
+
+  .auth-form-panel {
+    padding: 20px 14px;
+    align-items: flex-start;
+    padding-top: 28px;
+  }
+
+  .auth-card {
+    padding: 24px 18px;
+  }
+}
+
+@media (max-width: 560px) {
+  .form-grid-2,
+  .modal-form-grid-2,
+  .modal-stats-grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  /* Bottom-sheet style modal on small mobile viewports */
+  .modal-backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .modal-dialog,
+  .modal-dialog-sm {
+    max-width: 100%;
+    max-height: 90vh;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  }
+
+  .modal-footer {
+    flex-wrap: wrap;
+  }
+
+  .modal-footer .btn {
+    flex: 1;
+  }
+
+  .toast-container {
+    top: auto;
+    bottom: 14px;
+    right: 12px;
+    left: 12px;
+    width: auto;
+    max-width: none;
+  }
+
+  .dropdown-trigger .dropdown-user-name {
+    display: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .stats-grid,
+  .stats-grid-5,
+  .stats-grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-form-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

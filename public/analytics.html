@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analytics — TicketFlow</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <main id="page-main" class="page-content">
+      <div class="page-header">
+        <div>
+          <h2 class="page-heading">Support Analytics</h2>
+          <p class="page-subheading">Measure support volume, resolution performance, and workload distribution.</p>
+        </div>
+        <div class="page-actions">
+          <div class="range-pills" id="analytics-range-pills" role="group" aria-label="Date range filter">
+            <button type="button" class="range-pill" data-range="7d">Last 7 days</button>
+            <button type="button" class="range-pill active" data-range="30d">Last 30 days</button>
+            <button type="button" class="range-pill" data-range="90d">Last 90 days</button>
+            <button type="button" class="range-pill" data-range="all">All time</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary KPIs -->
+      <section class="stats-grid stats-grid-4" id="analytics-summary-grid">
+        <div class="stat-card"><div class="skeleton" style="height:56px;"></div></div>
+        <div class="stat-card"><div class="skeleton" style="height:56px;"></div></div>
+        <div class="stat-card"><div class="skeleton" style="height:56px;"></div></div>
+        <div class="stat-card"><div class="skeleton" style="height:56px;"></div></div>
+      </section>
+
+      <div id="analytics-error-container"></div>
+
+      <!-- Time Series Chart -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Tickets Created Over Time</h3>
+            <p class="card-subtitle">Daily intake volume within the selected date range</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="chart-container chart-container-lg" id="chart-over-time-wrap">
+            <canvas id="chart-over-time"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- Breakdown Charts -->
+      <section class="dashboard-charts-grid">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Tickets by Status</h3>
+              <p class="card-subtitle">Distribution across lifecycle stages</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="chart-container" id="chart-status-wrap">
+              <canvas id="chart-status"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Tickets by Category</h3>
+              <p class="card-subtitle">Breakdown by support topic</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="chart-container" id="chart-category-wrap">
+              <canvas id="chart-category"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Tickets by Priority</h3>
+              <p class="card-subtitle">Urgency breakdown of reported tickets</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="chart-container" id="chart-priority-wrap">
+              <canvas id="chart-priority"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Tickets Assigned per Agent</h3>
+              <p class="card-subtitle">Workload distribution across agents and unassigned queue</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="chart-container" id="chart-agent-wrap">
+              <canvas id="chart-agent"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="/js/analytics.js"></script>
+</body>
+</html>
